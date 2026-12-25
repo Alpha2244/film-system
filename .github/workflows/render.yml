@@ -1,0 +1,33 @@
+name: Render film
+on:
+  workflow_dispatch:
+    inputs:
+      folder:
+        description: Film folder, e.g. films/my-film
+        required: true
+      preview:
+        description: Test frames such as 0,72,143 (empty = full video)
+        required: false
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    env:
+      FOLDER: ${{ inputs.folder }}
+      PREVIEW: ${{ inputs.preview }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y clang ffmpeg
+      - name: Render
+        run: |
+          if [ -n "$PREVIEW" ]; then
+            bash "$FOLDER/run.sh" --preview "$PREVIEW"
+          else
+            bash "$FOLDER/run.sh"
+          fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: film
+          path: |
+            ${{ inputs.folder }}/clips/*.mp4
+            ${{ inputs.folder }}/src/*/scratch/*.png
+          if-no-files-found: error
