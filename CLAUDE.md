@@ -30,3 +30,5 @@ If the user asks for a change to the last film, edit that folder and repeat from
 Never commit API keys or tokens.
 
 The style is always 04. Never ask for it. Ideas may be first-person.
+
+The style is always 04. Never ask for it. Ideas may be first-person.
